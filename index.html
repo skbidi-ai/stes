@@ -4,207 +4,761 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TradingPets</title>
-    <!-- TAB ICON -->
     <link rel="icon" type="image/png" href="https://media.discordapp.net/attachments/1396073705951723570/1488949169992372234/image.png?ex=69cea379&is=69cd51f9&hm=3df241d61454dcb4662f7874561c02141dc08f83f4a54e1fac7ff371c040539d&=&format=webp&quality=lossless&width=396&height=339">
     <style>
-      /* ================= BODY ================= */
-      body {
+      /* ===== WINDOWS 2000 RESET ===== */
+      * {
+        box-sizing: border-box;
         margin: 0;
-        font-family: Poppins, Arial;
-        color: white;
+        padding: 0;
+      }
+
+      /* ===== SYSTEM FONT ===== */
+      body {
+        font-family: "Tahoma", "Arial", sans-serif;
+        font-size: 11px;
+        background-color: #008080; /* Classic Win2k teal desktop */
+        background-image:
+          repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0,0,0,0.03) 1px, rgba(0,0,0,0.03) 2px),
+          repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(0,0,0,0.03) 1px, rgba(0,0,0,0.03) 2px);
+        min-height: 100vh;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 10px 50px;
+      }
+
+      /* ===== TASKBAR ===== */
+      .taskbar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 30px;
+        background: #d4d0c8;
+        border-top: 2px solid #ffffff;
+        box-shadow: inset 0 1px 0 #808080;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0 2px;
+        z-index: 9999;
+      }
+
+      .start-btn {
+        height: 24px;
+        padding: 0 8px;
+        background: #d4d0c8;
+        border: none;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #808080;
+        border-bottom: 2px solid #808080;
+        box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #404040;
+        font-family: "Tahoma", sans-serif;
+        font-size: 11px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .start-btn:active {
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #dfdfdf;
+      }
+
+      .start-logo {
+        width: 16px;
+        height: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        flex-shrink: 0;
+      }
+
+      .start-logo span {
+        display: block;
+        border-radius: 1px;
+      }
+
+      .start-logo span:nth-child(1) { background: #f00; }
+      .start-logo span:nth-child(2) { background: #0a0; }
+      .start-logo span:nth-child(3) { background: #00f; }
+      .start-logo span:nth-child(4) { background: #fa0; }
+
+      .taskbar-divider {
+        width: 2px;
+        height: 20px;
+        border-left: 1px solid #808080;
+        border-right: 1px solid #fff;
+        margin: 0 3px;
+      }
+
+      .taskbar-task {
+        height: 22px;
+        padding: 0 8px;
+        background: #d4d0c8;
+        border: none;
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #dfdfdf;
+        font-family: "Tahoma", sans-serif;
+        font-size: 11px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-width: 130px;
+      }
+
+      .taskbar-clock {
+        margin-left: auto;
+        height: 22px;
+        padding: 0 8px;
+        background: #d4d0c8;
+        border: none;
+        border-top: 1px solid #808080;
+        border-left: 1px solid #808080;
+        font-family: "Tahoma", sans-serif;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+      }
+
+      /* ===== WIN2K WINDOW ===== */
+      .window {
+        width: 420px;
+        max-width: 98vw;
+        background: #d4d0c8;
+        border: none;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #404040;
+        border-bottom: 2px solid #404040;
+        box-shadow:
+          inset 1px 1px 0 #dfdfdf,
+          inset -1px -1px 0 #808080,
+          3px 3px 8px rgba(0,0,0,0.4);
+        margin: 10px 0;
+      }
+
+      /* ===== TITLE BAR ===== */
+      .title-bar {
+        height: 22px;
+        background: linear-gradient(to right, #000080, #1084d0);
+        display: flex;
+        align-items: center;
+        padding: 0 3px;
+        gap: 3px;
+        cursor: default;
+        user-select: none;
+      }
+
+      .title-bar-icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .title-bar-text {
+        flex: 1;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: bold;
+        font-family: "Tahoma", sans-serif;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .title-bar-buttons {
+        display: flex;
+        gap: 2px;
+      }
+
+      .tb-btn {
+        width: 16px;
+        height: 14px;
+        background: #d4d0c8;
+        border-top: 1px solid #ffffff;
+        border-left: 1px solid #ffffff;
+        border-right: 1px solid #404040;
+        border-bottom: 1px solid #404040;
+        box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+        font-size: 9px;
+        font-family: "Tahoma", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #000;
+        font-weight: bold;
+        line-height: 1;
+      }
+
+      .tb-btn:active {
+        border-top: 1px solid #404040;
+        border-left: 1px solid #404040;
+        border-right: 1px solid #ffffff;
+        border-bottom: 1px solid #ffffff;
+        box-shadow: inset 1px 1px 0 #808080;
+      }
+
+      .tb-btn.close:hover {
+        background: #cc0000;
+        color: #fff;
+      }
+
+      /* ===== MENU BAR ===== */
+      .menu-bar {
+        height: 20px;
+        background: #d4d0c8;
+        border-bottom: 1px solid #808080;
+        display: flex;
+        align-items: center;
+        padding: 0 4px;
+        gap: 0;
+      }
+
+      .menu-item {
+        height: 20px;
+        padding: 0 8px;
+        font-size: 11px;
+        font-family: "Tahoma", sans-serif;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+
+      .menu-item:hover {
+        background: #000080;
+        color: #fff;
+        border: 1px solid #000080;
+      }
+
+      /* ===== TOOLBAR ===== */
+      .toolbar {
+        height: 26px;
+        background: #d4d0c8;
+        border-bottom: 1px solid #808080;
+        display: flex;
+        align-items: center;
+        padding: 0 4px;
+        gap: 2px;
+      }
+
+      .tool-btn {
+        height: 22px;
+        padding: 0 6px;
+        background: #d4d0c8;
+        border: 1px solid transparent;
+        font-size: 11px;
+        font-family: "Tahoma", sans-serif;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+      }
+
+      .tool-btn:hover {
+        border-top: 1px solid #ffffff;
+        border-left: 1px solid #ffffff;
+        border-right: 1px solid #808080;
+        border-bottom: 1px solid #808080;
+        box-shadow: inset 1px 1px 0 #dfdfdf;
+      }
+
+      .tool-btn:active {
+        border-top: 1px solid #808080;
+        border-left: 1px solid #808080;
+        border-right: 1px solid #ffffff;
+        border-bottom: 1px solid #ffffff;
+      }
+
+      .toolbar-sep {
+        width: 6px;
+        display: flex;
+        justify-content: center;
+        height: 20px;
+        align-items: center;
+      }
+
+      .toolbar-sep::before {
+        content: "";
+        display: block;
+        width: 2px;
+        height: 16px;
+        border-left: 1px solid #808080;
+        border-right: 1px solid #fff;
+      }
+
+      /* ===== WINDOW CONTENT ===== */
+      .window-content {
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* ===== INSET BOX (sunken) ===== */
+      .inset-box {
+        background: #ffffff;
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        box-shadow: inset 1px 1px 0 #404040;
+        padding: 10px;
+        width: 100%;
+      }
+
+      /* ===== BANNER ===== */
+      .site-banner {
+        background: linear-gradient(to right, #000080, #1084d0, #000080);
+        color: #ffff00;
+        font-size: 20px;
+        font-weight: bold;
+        font-family: "Tahoma", sans-serif;
+        text-align: center;
+        padding: 10px 0;
+        width: 100%;
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        box-shadow: inset 1px 1px 0 #404040;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 0 #000044;
+      }
+
+      .site-banner small {
+        display: block;
+        font-size: 11px;
+        color: #aaddff;
+        font-weight: normal;
+        letter-spacing: 1px;
+        margin-top: 2px;
+      }
+
+      /* ===== STATUS LINE ===== */
+      .status-row {
+        font-size: 11px;
+        color: #000080;
+        font-family: "Tahoma", sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+      }
+
+      .blink {
+        animation: blink 1s step-start infinite;
+        color: #ff0000;
+        font-weight: bold;
+      }
+
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
+
+      /* ===== IFRAME ===== */
+      .discord-frame {
+        border-top: 2px solid #808080;
+        border-left: 2px solid #808080;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        box-shadow: inset 1px 1px 0 #404040;
+        display: block;
+      }
+
+      /* ===== WIN2K BUTTONS ===== */
+      .btn-row {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        width: 100%;
+        padding: 4px 0;
+      }
+
+      .win-btn {
+        min-width: 80px;
+        height: 23px;
+        padding: 0 12px;
+        background: #d4d0c8;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        border-right: 2px solid #404040;
+        border-bottom: 2px solid #404040;
+        box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080;
+        font-family: "Tahoma", sans-serif;
+        font-size: 11px;
+        cursor: pointer;
+        font-weight: normal;
+      }
+
+      .win-btn:active {
+        border-top: 2px solid #404040;
+        border-left: 2px solid #404040;
+        border-right: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf;
+        padding-top: 1px;
+        padding-left: 13px;
+      }
+
+      .win-btn.default-btn {
+        border-top: 3px solid #ffffff;
+        border-left: 3px solid #ffffff;
+        border-right: 3px solid #404040;
+        border-bottom: 3px solid #404040;
+        font-weight: bold;
+      }
+
+      /* ===== STATUS BAR ===== */
+      .status-bar {
+        height: 20px;
+        background: #d4d0c8;
+        border-top: 1px solid #808080;
+        display: flex;
+        align-items: center;
+        padding: 0 4px;
+        gap: 4px;
+      }
+
+      .status-bar-panel {
+        flex: 1;
+        height: 16px;
+        background: #d4d0c8;
+        border-top: 1px solid #808080;
+        border-left: 1px solid #808080;
+        border-right: 1px solid #ffffff;
+        border-bottom: 1px solid #ffffff;
+        font-size: 11px;
+        font-family: "Tahoma", sans-serif;
+        display: flex;
+        align-items: center;
+        padding: 0 4px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      /* ===== COUNTER ===== */
+      .counter-box {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 10px;
+        font-family: "Courier New", monospace;
+        color: #000080;
+        padding: 2px 0;
+      }
+
+      /* ===== IE LOGO ANIMATION ===== */
+      .ie-logo {
+        width: 22px;
+        height: 22px;
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .ie-globe {
+        width: 16px;
+        height: 16px;
+        background: radial-gradient(circle at 35% 35%, #6af, #003080);
+        border-radius: 50%;
+        position: absolute;
+        top: 3px;
+        left: 3px;
         overflow: hidden;
       }
 
-      /* ===== BACKGROUND IMAGE ===== */
-      body::before {
+      .ie-globe::before {
         content: "";
-        position: fixed;
-        inset: 0;
-        background: url("https://media.discordapp.net/attachments/1396073705951723570/1488927104656605388/image.png?ex=69ce8eec&is=69cd3d6c&hm=98f00be32f826dfbab32e90e465bdeefa37fac73647ddc785db90c004cf34665&=&format=webp&quality=lossless&width=1235&height=810") center/cover no-repeat;
-        filter: blur(10px) brightness(.35);
-        z-index: -3;
+        position: absolute;
+        width: 100%;
+        height: 3px;
+        background: rgba(255,255,255,0.5);
+        top: 50%;
+        transform: translateY(-50%);
       }
 
-      /* BLUE OVERLAY */
-      body::after {
-        content: "";
+      /* ===== DESKTOP ICONS ===== */
+      .desktop-icons {
         position: fixed;
-        inset: 0;
-        background: radial-gradient(circle,
-            rgba(0, 170, 255, .25),
-            rgba(5, 15, 40, .95));
-        z-index: -2;
-      }
-
-      /* ================= PARTICLES ================= */
-      canvas {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-      }
-
-      /* ================= CONTAINER ================= */
-      .container {
-        height: 100vh;
+        top: 20px;
+        left: 16px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        animation: fadeIn 1.2s ease;
+        gap: 16px;
       }
 
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      /* ================= TITLE ================= */
-      .title {
-        font-size: 70px;
-        font-weight: 900;
-        background: linear-gradient(45deg, #6fd3ff, #4facfe, #00c6ff);
-        background-size: 300% 300%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: gradientMove 6s infinite linear,
-          glowPulse 3s ease-in-out infinite;
-      }
-
-      @keyframes gradientMove {
-        0% {
-          background-position: 0%;
-        }
-
-        100% {
-          background-position: 300%;
-        }
-      }
-
-      @keyframes glowPulse {
-
-        0%,
-        100% {
-          text-shadow: 0 0 20px rgba(0, 170, 255, .4);
-        }
-
-        50% {
-          text-shadow: 0 0 45px rgba(0, 200, 255, .9);
-        }
-      }
-
-      .subtitle {
-        font-size: 26px;
-        color: #bfeaff;
-        margin-bottom: 30px;
-      }
-
-      /* ================= CARD ================= */
-      .widget-box {
-        background: rgba(15, 25, 55, .65);
-        backdrop-filter: blur(14px);
-        padding: 25px;
-        border-radius: 20px;
-        box-shadow:
-          0 0 40px rgba(0, 150, 255, .3),
-          inset 0 0 20px rgba(255, 255, 255, .05);
-      }
-
-      /* ================= BUTTONS ================= */
-      .buttons {
-        margin-top: 20px;
+      .desktop-icon {
         display: flex;
-        gap: 15px;
-      }
-
-      button {
-        border: none;
-        padding: 12px 22px;
-        font-size: 16px;
-        border-radius: 10px;
+        flex-direction: column;
+        align-items: center;
+        width: 64px;
         cursor: pointer;
-        font-weight: 600;
-        transition: .25s;
+        gap: 2px;
       }
 
-      .join {
-        background: linear-gradient(45deg, #00c6ff, #4facfe);
-        color: white;
-        box-shadow: 0 0 20px rgba(0, 170, 255, .6);
+      .desktop-icon:hover .icon-label {
+        background: #000080;
+        color: #fff;
       }
 
-      .join:hover {
-        transform: scale(1.07);
+      .icon-img {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
       }
 
-      .copy {
-        background: #0b1c3d;
-        color: #9edfff;
-        border: 1px solid rgba(0, 170, 255, .4);
+      .icon-label {
+        font-size: 11px;
+        font-family: "Tahoma", sans-serif;
+        color: #fff;
+        text-align: center;
+        text-shadow: 1px 1px 2px #000, -1px -1px 2px #000, 1px -1px 2px #000, -1px 1px 2px #000;
+        line-height: 1.2;
+        padding: 1px 2px;
       }
 
-      .copy:hover {
-        background: #112b66;
+      /* ===== SCROLLING MARQUEE ===== */
+      .marquee-bar {
+        width: 100%;
+        overflow: hidden;
+        background: #000080;
+        color: #ffff00;
+        font-family: "Tahoma", sans-serif;
+        font-size: 11px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        border-top: 1px solid #404040;
+        border-bottom: 1px solid #404040;
       }
+
+      .marquee-text {
+        white-space: nowrap;
+        animation: marquee 20s linear infinite;
+        padding-left: 100%;
+      }
+
+      @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-200%); }
+      }
+
+      /* ===== HELPER CLASSES ===== */
+      .mt-4 { margin-top: 4px; }
     </style>
   </head>
   <body>
-    <canvas id="particles"></canvas>
-    <div class="container">
-      <div class="title">TradingPets</div>
-      <div class="subtitle">.gg/TradingPets</div>
-      <div class="widget-box">
-        <iframe src="https://ptb.discord.com/widget?id=1358614590497230969&theme=dark" width="350" height="500" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
-        <div class="buttons">
-          <button class="join" onclick="window.open('https://discord.gg/TradingPets','_blank')"> Join Server </button>
-          <button class="copy" onclick="copyLink()"> Copy Invite </button>
+
+    <!-- DESKTOP ICONS -->
+    <div class="desktop-icons">
+      <div class="desktop-icon" onclick="window.open('https://discord.gg/TradingPets','_blank')">
+        <div class="icon-img">🖥️</div>
+        <div class="icon-label">My Computer</div>
+      </div>
+      <div class="desktop-icon">
+        <div class="icon-img">🗑️</div>
+        <div class="icon-label">Recycle Bin</div>
+      </div>
+      <div class="desktop-icon">
+        <div class="icon-img">📁</div>
+        <div class="icon-label">My Documents</div>
+      </div>
+    </div>
+
+    <!-- MAIN WINDOW -->
+    <div class="window" id="mainWindow">
+
+      <!-- TITLE BAR -->
+      <div class="title-bar">
+        <img class="title-bar-icon"
+          src="https://media.discordapp.net/attachments/1396073705951723570/1488949169992372234/image.png?ex=69cea379&is=69cd51f9&hm=3df241d61454dcb4662f7874561c02141dc08f83f4a54e1fac7ff371c040539d&=&format=webp&quality=lossless&width=396&height=339"
+          alt="TradingPets icon">
+        <span class="title-bar-text">TradingPets — Discord Server</span>
+        <div class="title-bar-buttons">
+          <div class="tb-btn" title="Minimize">_</div>
+          <div class="tb-btn" title="Maximize">□</div>
+          <div class="tb-btn close" title="Close" onclick="document.getElementById('mainWindow').style.display='none'">✕</div>
+        </div>
+      </div>
+
+      <!-- MENU BAR -->
+      <div class="menu-bar">
+        <div class="menu-item"><u>F</u>ile</div>
+        <div class="menu-item"><u>E</u>dit</div>
+        <div class="menu-item"><u>V</u>iew</div>
+        <div class="menu-item">F<u>a</u>vorites</div>
+        <div class="menu-item"><u>T</u>ools</div>
+        <div class="menu-item"><u>H</u>elp</div>
+      </div>
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <button class="tool-btn" onclick="history.back()">◀ Back</button>
+        <button class="tool-btn" onclick="history.forward()">Forward ▶</button>
+        <div class="toolbar-sep"></div>
+        <button class="tool-btn">🏠 Home</button>
+        <button class="tool-btn" onclick="window.open('https://discord.gg/TradingPets','_blank')">🔗 Go</button>
+        <div class="toolbar-sep"></div>
+        <button class="tool-btn">⭐ Favorites</button>
+      </div>
+
+      <!-- MARQUEE -->
+      <div class="marquee-bar">
+        <div class="marquee-text">
+          ★ Welcome to TradingPets! ★ The #1 Roblox pet trading community ★ Join us at discord.gg/TradingPets ★ Trade safely ★ Fair prices guaranteed ★ 
+          ★ Welcome to TradingPets! ★ The #1 Roblox pet trading community ★ Join us at discord.gg/TradingPets ★
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <div class="window-content">
+
+        <!-- SITE BANNER -->
+        <div class="site-banner">
+          🐾 TradingPets
+          <small>discord.gg/TradingPets</small>
+        </div>
+
+        <!-- STATUS ROW -->
+        <div class="status-row">
+          <span class="blink">●</span>
+          <span>Server Online — Click <strong>Join Server</strong> to connect!</span>
+        </div>
+
+        <!-- DISCORD WIDGET -->
+        <div class="inset-box" style="padding:0; overflow:hidden; display:flex; flex-direction:column; align-items:center; background:#c0c0c0;">
+          <div style="width:100%; background:#d4d0c8; border-bottom:1px solid #808080; padding:3px 6px; font-family:Tahoma,sans-serif; font-size:11px; color:#000; display:flex; align-items:center; gap:4px;">
+            <span style="color:#7B68EE; font-size:13px;">⬡</span>
+            <strong>Discord Widget — TradingPets</strong>
+          </div>
+          <iframe
+            src="https://ptb.discord.com/widget?id=1358614590497230969&theme=dark"
+            width="370"
+            height="480"
+            frameborder="0"
+            class="discord-frame"
+            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+            title="TradingPets Discord Widget"
+          ></iframe>
+        </div>
+
+        <!-- COUNTER & VISITOR INFO -->
+        <div class="counter-box">
+          <span>Visitors: <strong id="counter">004,218</strong></span>
+          <span>Best viewed in IE 6.0 @ 800x600</span>
+          <span>© 2000 TradingPets</span>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="btn-row">
+          <button class="win-btn default-btn" onclick="window.open('https://discord.gg/TradingPets','_blank')">
+            Join Server
+          </button>
+          <button class="win-btn" onclick="copyLink()">
+            Copy Invite
+          </button>
+          <button class="win-btn" onclick="document.getElementById('mainWindow').style.display='none'">
+            Cancel
+          </button>
+        </div>
+
+      </div>
+
+      <!-- STATUS BAR -->
+      <div class="status-bar">
+        <div class="status-bar-panel" style="flex:3">✔ discord.gg/TradingPets — Done</div>
+        <div class="status-bar-panel" style="flex:1; justify-content:center;">🌐 Internet</div>
+      </div>
+
+    </div>
+
+    <!-- ALERT POPUP WINDOW -->
+    <div id="alertBox" class="window" style="width:300px; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); display:none; z-index:9998;">
+      <div class="title-bar">
+        <span class="title-bar-text">TradingPets</span>
+        <div class="title-bar-buttons">
+          <div class="tb-btn close" onclick="document.getElementById('alertBox').style.display='none'">✕</div>
+        </div>
+      </div>
+      <div class="window-content" style="gap:12px;">
+        <div style="display:flex; align-items:center; gap:12px; padding:8px;">
+          <div style="font-size:32px; flex-shrink:0;">ℹ️</div>
+          <div style="font-family:Tahoma,sans-serif; font-size:11px;" id="alertMsg">Invite link copied to clipboard!</div>
+        </div>
+        <div class="btn-row">
+          <button class="win-btn default-btn" onclick="document.getElementById('alertBox').style.display='none'">OK</button>
         </div>
       </div>
     </div>
+
+    <!-- TASKBAR -->
+    <div class="taskbar">
+      <button class="start-btn">
+        <div class="start-logo">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <strong>Start</strong>
+      </button>
+      <div class="taskbar-divider"></div>
+      <button class="taskbar-task">
+        <img width="14" height="14"
+          src="https://media.discordapp.net/attachments/1396073705951723570/1488949169992372234/image.png?ex=69cea379&is=69cd51f9&hm=3df241d61454dcb4662f7874561c02141dc08f83f4a54e1fac7ff371c040539d&=&format=webp&quality=lossless&width=396&height=339"
+          alt="">
+        TradingPets — Discord
+      </button>
+      <div class="taskbar-clock" id="taskbarClock">12:00 PM</div>
+    </div>
+
     <script>
-      /* COPY BUTTON */
+      /* COPY BUTTON — Win2k-style dialog */
       function copyLink() {
-        navigator.clipboard.writeText("https://discord.gg/TradingPets");
-        alert("Invite copied!");
-      }
-      /* ================= PARTICLES ================= */
-      const canvas = document.getElementById("particles");
-      const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      let particles = [];
-      for (let i = 0; i < 70; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 2 + 1,
-          dx: (Math.random() - .5) * 0.5,
-          dy: (Math.random() - .5) * 0.5
+        navigator.clipboard.writeText("https://discord.gg/TradingPets").then(() => {
+          document.getElementById('alertMsg').textContent = 'Invite link copied to clipboard!';
+          document.getElementById('alertBox').style.display = 'block';
+        }).catch(() => {
+          document.getElementById('alertMsg').textContent = 'Copy failed. Please copy manually:\nhttps://discord.gg/TradingPets';
+          document.getElementById('alertBox').style.display = 'block';
         });
       }
 
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.x += p.dx;
-          p.y += p.dy;
-          if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
-          if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(120,200,255,.7)";
-          ctx.fill();
-        });
-        requestAnimationFrame(animate);
+      /* TASKBAR CLOCK */
+      function updateClock() {
+        const now = new Date();
+        let h = now.getHours(), m = now.getMinutes();
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        m = String(m).padStart(2, '0');
+        document.getElementById('taskbarClock').textContent = h + ':' + m + ' ' + ampm;
       }
-      animate();
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* VISITOR COUNTER ANIMATION */
+      let count = 4218;
+      setInterval(() => {
+        count += Math.floor(Math.random() * 3);
+        document.getElementById('counter').textContent = String(count).padStart(7,'0').replace(/(\d{3})(\d{3})$/, '$1,$2');
+      }, 5000);
     </script>
   </body>
 </html>
