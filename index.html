@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradingPets</title>
+    <!-- TAB ICON -->
+    <link rel="icon" type="image/png" href="https://media.discordapp.net/attachments/1396073705951723570/1488949169992372234/image.png?ex=69cea379&is=69cd51f9&hm=3df241d61454dcb4662f7874561c02141dc08f83f4a54e1fac7ff371c040539d&=&format=webp&quality=lossless&width=396&height=339">
+    <style>
+      /* ================= BODY ================= */
+      body {
+        margin: 0;
+        font-family: Poppins, Arial;
+        color: white;
+        overflow: hidden;
+      }
+
+      /* ===== BACKGROUND IMAGE ===== */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: url("https://media.discordapp.net/attachments/1396073705951723570/1488927104656605388/image.png?ex=69ce8eec&is=69cd3d6c&hm=98f00be32f826dfbab32e90e465bdeefa37fac73647ddc785db90c004cf34665&=&format=webp&quality=lossless&width=1235&height=810") center/cover no-repeat;
+        filter: blur(10px) brightness(.35);
+        z-index: -3;
+      }
+
+      /* BLUE OVERLAY */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle,
+            rgba(0, 170, 255, .25),
+            rgba(5, 15, 40, .95));
+        z-index: -2;
+      }
+
+      /* ================= PARTICLES ================= */
+      canvas {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+
+      /* ================= CONTAINER ================= */
+      .container {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        animation: fadeIn 1.2s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ================= TITLE ================= */
+      .title {
+        font-size: 70px;
+        font-weight: 900;
+        background: linear-gradient(45deg, #6fd3ff, #4facfe, #00c6ff);
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientMove 6s infinite linear,
+          glowPulse 3s ease-in-out infinite;
+      }
+
+      @keyframes gradientMove {
+        0% {
+          background-position: 0%;
+        }
+
+        100% {
+          background-position: 300%;
+        }
+      }
+
+      @keyframes glowPulse {
+
+        0%,
+        100% {
+          text-shadow: 0 0 20px rgba(0, 170, 255, .4);
+        }
+
+        50% {
+          text-shadow: 0 0 45px rgba(0, 200, 255, .9);
+        }
+      }
+
+      .subtitle {
+        font-size: 26px;
+        color: #bfeaff;
+        margin-bottom: 30px;
+      }
+
+      /* ================= CARD ================= */
+      .widget-box {
+        background: rgba(15, 25, 55, .65);
+        backdrop-filter: blur(14px);
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow:
+          0 0 40px rgba(0, 150, 255, .3),
+          inset 0 0 20px rgba(255, 255, 255, .05);
+      }
+
+      /* ================= BUTTONS ================= */
+      .buttons {
+        margin-top: 20px;
+        display: flex;
+        gap: 15px;
+      }
+
+      button {
+        border: none;
+        padding: 12px 22px;
+        font-size: 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: .25s;
+      }
+
+      .join {
+        background: linear-gradient(45deg, #00c6ff, #4facfe);
+        color: white;
+        box-shadow: 0 0 20px rgba(0, 170, 255, .6);
+      }
+
+      .join:hover {
+        transform: scale(1.07);
+      }
+
+      .copy {
+        background: #0b1c3d;
+        color: #9edfff;
+        border: 1px solid rgba(0, 170, 255, .4);
+      }
+
+      .copy:hover {
+        background: #112b66;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="particles"></canvas>
+    <div class="container">
+      <div class="title">TradingPets</div>
+      <div class="subtitle">.gg/TradingPets</div>
+      <div class="widget-box">
+        <iframe src="https://ptb.discord.com/widget?id=1358614590497230969&theme=dark" width="350" height="500" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        <div class="buttons">
+          <button class="join" onclick="window.open('https://discord.gg/TradingPets','_blank')"> Join Server </button>
+          <button class="copy" onclick="copyLink()"> Copy Invite </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      /* COPY BUTTON */
+      function copyLink() {
+        navigator.clipboard.writeText("https://discord.gg/TradingPets");
+        alert("Invite copied!");
+      }
+      /* ================= PARTICLES ================= */
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      let particles = [];
+      for (let i = 0; i < 70; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 1,
+          dx: (Math.random() - .5) * 0.5,
+          dy: (Math.random() - .5) * 0.5
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.dx;
+          p.y += p.dy;
+          if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(120,200,255,.7)";
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    </script>
+  </body>
+</html>
